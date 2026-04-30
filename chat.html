@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat with Naya — AI Business Loan Assistant | Nayafin</title>
+  <meta name="description" content="Ask Naya, Nayafin's AI assistant, any question about small business financing. Free, 24/7." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/chat.css" />
+</head>
+<body>
+
+<div class="chat-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="chat-sidebar" aria-label="Chat navigation">
+    <div class="sidebar-top">
+      <a href="index.html" class="sidebar-logo" aria-label="Nayafin home"><img src="wordmark.svg" alt="Nayafin" height="22" style="width:auto;" /> <span class="beta">Beta</span></a>
+      <button class="new-chat-btn" onclick="startNewChat()" aria-label="Start new chat">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        New Chat
+      </button>
+    </div>
+
+    <p class="sidebar-section-label">Recent Conversations</p>
+    <nav class="chat-history" aria-label="Recent chats">
+      <a href="#" class="chat-history-item active" onclick="loadConversation(0, event)">
+        <span class="chat-history-icon" aria-hidden="true">💬</span>
+        <span class="chat-history-text">Can I get a loan with no revenue?</span>
+      </a>
+      <a href="#" class="chat-history-item" onclick="loadConversation(1, event)">
+        <span class="chat-history-icon" aria-hidden="true">💬</span>
+        <span class="chat-history-text">SBA loans vs Online Lenders</span>
+      </a>
+      <a href="#" class="chat-history-item" onclick="loadConversation(2, event)">
+        <span class="chat-history-icon" aria-hidden="true">💬</span>
+        <span class="chat-history-text">Equipment financing — how it works</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="index.html" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="apply.html" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z"/></svg>
+        Apply for a Loan
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        Privacy Policy
+      </a>
+    </div>
+  </aside>
+
+  <!-- CHAT MAIN -->
+  <div class="chat-main">
+    <header class="chat-topbar">
+      <div class="chat-topbar-left">
+        <div class="naya-avatar" aria-hidden="true">🤖</div>
+        <div class="naya-info">
+          <strong>Naya</strong>
+          <span class="online-dot">Available now</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" title="Email transcript" aria-label="Email chat transcript">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </button>
+        <button class="icon-btn" title="Close" aria-label="Close chat" onclick="window.location='index.html'">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div class="messages-area" id="messagesArea" role="log" aria-live="polite" aria-label="Chat messages">
+      <div class="intro-screen" id="introScreen">
+        <div class="intro-icon" aria-hidden="true">🤖</div>
+        <h1>Hi, I'm Naya</h1>
+        <p>Your AI business loan guide. Ask me anything about small business financing — I'll give you clear, unbiased answers.</p>
+        <div class="intro-capabilities" role="list">
+          <div class="cap-item" role="listitem">Free to use</div>
+          <div class="cap-item" role="listitem">No credit impact</div>
+          <div class="cap-item" role="listitem">Unbiased guidance</div>
+          <div class="cap-item" role="listitem">Available 24/7</div>
+        </div>
+        <div class="intro-prompts" role="list">
+          <button class="intro-prompt" role="listitem" onclick="sendMessage('Can I get a loan with no revenue?')">
+            <strong>No revenue yet?</strong>
+            <span>Can I get a loan with no revenue?</span>
+          </button>
+          <button class="intro-prompt" role="listitem" onclick="sendMessage('What if I have bad personal credit?')">
+            <strong>Bad credit?</strong>
+            <span>What if I have bad personal credit?</span>
+          </button>
+          <button class="intro-prompt" role="listitem" onclick="sendMessage('What documents do I need to apply for a business loan?')">
+            <strong>Getting ready to apply</strong>
+            <span>What documents do I need to apply?</span>
+          </button>
+          <button class="intro-prompt" role="listitem" onclick="sendMessage('What is the difference between SBA loans and online lenders?')">
+            <strong>Compare options</strong>
+            <span>SBA loans vs. Online Lenders</span>
+          </button>
+          <button class="intro-prompt" role="listitem" onclick="sendMessage('How do I build business credit?')">
+            <strong>Building credit</strong>
+            <span>How do I build business credit?</span>
+          </button>
+          <button class="intro-prompt" role="listitem" onclick="sendMessage('Is equipment financing right for my business?')">
+            <strong>Equipment needs</strong>
+            <span>Is equipment financing right for me?</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestions -->
+    <div class="suggestions-wrap" id="suggestionsWrap" style="display:none">
+      <button class="suggestion-chip" onclick="sendMessage('Tell me more about SBA loans')">SBA loan details</button>
+      <button class="suggestion-chip" onclick="sendMessage('What are the minimum credit score requirements?')">Credit requirements</button>
+      <button class="suggestion-chip" onclick="sendMessage('How fast can I get funded?')">Funding speed</button>
+      <button class="suggestion-chip" onclick="sendMessage('Connect me with a lender')">Connect to lender</button>
+    </div>
+
+    <!-- Input -->
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea
+          class="chat-input"
+          id="chatInput"
+          rows="1"
+          placeholder="Ask Naya about business financing..."
+          aria-label="Type your message"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" onclick="sendFromInput()" aria-label="Send message">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </button>
+      </div>
+      <p class="input-disclaimer">Naya provides informational guidance only. Not financial advice. <a href="#" style="color:inherit;text-decoration:underline">Terms</a> &middot; <a href="#" style="color:inherit;text-decoration:underline">Privacy</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/chat.js"></script>
+</body>
+</html>
